@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Intern Go - Internship Management System</title>
+    <!-- Core Application CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- SYSTEM TOOLBAR (Simulates Role Switching for Review & Testing) -->
+    <div class="system-toolbar">
+        <div class="system-title">
+            <i data-lucide="shield-check"></i>
+            STUDENT INTERN GO (UIG) <span>Prototype Sandbox</span>
+        </div>
+        <div class="role-switcher-container">
+            <span style="font-size: 0.75rem; color: #94a3b8; font-weight: 500;">Acting As:</span>
+            <button class="role-btn active" onclick="appState.setRole('student')">
+                <i data-lucide="user"></i> Student (Alex)
+            </button>
+            <button class="role-btn" onclick="appState.setRole('faculty')">
+                <i data-lucide="graduation-cap"></i> Faculty (Sarah)
+            </button>
+            <button class="role-btn" onclick="appState.setRole('employer')">
+                <i data-lucide="briefcase"></i> Employer (Nova)
+            </button>
+            <button class="role-btn" onclick="appState.setRole('admin')">
+                <i data-lucide="settings"></i> System Admin
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN PORTAL APPLICATION SHELL -->
+    <div class="portal-wrapper">
+
+        <!-- ====================================================
+             PORTAL: STUDENT (ALEX RIVERA)
+             ==================================================== -->
+        <div id="portal-student" class="portal-container active">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div>
+                    <div class="sidebar-header">
+                        <div class="logo-box">
+                            <i data-lucide="compass"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h2>InternHub Pro</h2>
+                            <span>Student Edition</span>
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item active" data-view="dashboard">
+                            <i data-lucide="layout-dashboard"></i> Dashboard
+                        </li>
+                        <li class="sidebar-menu-item" data-view="opportunities">
+                            <i data-lucide="search"></i> Find Placements
+                        </li>
+                        <li class="sidebar-menu-item" data-view="logbooks">
+                            <i data-lucide="book-open"></i> Logbooks
+                        </li>
+                        <li class="sidebar-menu-item" data-view="placements">
+                            <i data-lucide="award"></i> Placements
+                        </li>
+                        <li class="sidebar-menu-item" data-view="documents">
+                            <i data-lucide="file-text"></i> Documents
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <button class="btn-sidebar-action" onclick="appState.setView('logbooks')">
+                        <i data-lucide="plus-circle" style="vertical-align: middle; margin-right: 4px;"></i> Log Entry
+                    </button>
+                    <div class="sidebar-footer-links">
+                        <span class="sidebar-link"><i data-lucide="help-circle"></i> Help Center</span>
+                        <span class="sidebar-link text-danger" onclick="alert('Demo signout: Switch roles in top sandbox bar.')"><i data-lucide="log-out"></i> Sign Out</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Work Pane -->
+            <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                <!-- Header -->
+                <header class="app-header">
+                    <div class="header-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search internships, companies, resources...">
+                    </div>
+                    <div class="header-nav">
+                        <div class="nav-links">
+                            <span class="nav-link-item active" onclick="appState.setView('dashboard')">Overview</span>
+                            <span class="nav-link-item" onclick="appState.setView('opportunities')">Opportunities</span>
+                            <span class="nav-link-item" onclick="alert('Demo: Community Forum page.')">Community</span>
+                            <span class="nav-link-item" onclick="alert('Demo: Insights dashboard.')">Insights</span>
+                        </div>
+                        <div class="header-actions">
+                            <button class="icon-btn" title="Notifications">
+                                <i data-lucide="bell"></i>
+                                <span class="badge-dot"></span>
+                            </button>
+                            <button class="icon-btn" title="Settings" onclick="alert('Settings modal placeholder')">
+                                <i data-lucide="sliders"></i>
+                            </button>
+                            <div class="profile-dropdown" onclick="alert('Profile detail view')">
+                                <img src="" alt="avatar" class="profile-avatar-img">
+                                <span class="profile-username"></span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="main-content-wrapper">
+                    <!-- Dashboard View -->
+                    <div class="primary-content-pane view-section active view-dashboard">
+                        <div class="welcome-block">
+                            <h1>Welcome back, <span class="profile-username">Alex Rivera</span>.</h1>
+                            <p>Your clinical placement progress is currently at 84%. You have 2 new interview invites waiting for your confirmation.</p>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-title">Applications</span>
+                                <span class="stat-value" id="std-stat-applications">12</span>
+                                <span class="stat-trend trend-up"><i data-lucide="arrow-up-right"></i> Active filings</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-title">Interviews</span>
+                                <span class="stat-value" id="std-stat-interviews">04</span>
+                                <span class="stat-trend trend-up"><i data-lucide="calendar"></i> Scheduled</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-title">Logged Hours</span>
+                                <span class="stat-value" id="std-stat-hours">320</span>
+                                <span class="stat-trend trend-up"><i data-lucide="clock"></i> Target: 380h</span>
+                            </div>
+                        </div>
+                        <div class="dashboard-layout-row">
+                            <div class="card-container">
+                                <div class="card-header-row">
+                                    <h3>Active Applications</h3>
+                                    <span class="card-action-link" onclick="appState.setView('opportunities')" style="cursor:pointer;">View All</span>
+                                </div>
+                                <div class="timeline-list" id="std-timeline-applications">
+                                    <!-- Dynamic content seeded from app.js -->
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 20px;">
+                                <div class="aside-widget-box">
+                                    <h3>Logbook Completion</h3>
+                                    <div class="widget-percentage" id="std-logbook-pct">84%</div>
+                                    <p style="font-size: 0.75rem; color: #93c5fd;">Total Hours Completed</p>
+                                    <div class="progress-bar-track">
+                                        <div class="progress-bar-fill" id="std-logbook-bar" style="width: 84%;"></div>
+                                    </div>
+                                    <p style="font-size: 0.75rem; opacity: 0.9; margin-bottom: 16px;" id="std-logbook-hours-desc">320 Hours Completed out of 380</p>
+                                    <button class="btn-widget" onclick="appState.setView('logbooks')">Add Log Entry</button>
+                                </div>
+                                <div class="card-container" style="padding: 16px; margin-bottom: 0;">
+                                    <div class="milestone-item">
+                                        <div class="milestone-date-block" style="background-color: var(--danger-bg); border-color: var(--danger);">
+                                            <span class="milestone-day text-danger" style="color: var(--danger-text)">02</span>
+                                            <span class="milestone-month text-danger" style="color: var(--danger-text)">DAYS</span>
+                                        </div>
+                                        <div class="milestone-details">
+                                            <h4>Placement Report Submission</h4>
+                                            <p style="color: var(--danger-text)">Due in 48 hours</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-container" style="margin-bottom: 0;">
+                            <div class="card-header-row">
+                                <h3>Recommended for Your Profile</h3>
+                                <span class="card-action-link" onclick="appState.setView('opportunities')" style="cursor:pointer;">Search All</span>
+                            </div>
+                            <div class="recommendations-grid" id="std-recommendations-list">
+                                <!-- Dynamic content seeded from app.js -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Find Opportunities View -->
+                    <div class="primary-content-pane view-section view-opportunities" style="height: 100%;">
+                        <div class="opportunities-layout-wrapper">
+                            <aside class="filters-panel">
+                                <div class="filters-header">
+                                    <h3>Filters</h3>
+                                    <button class="clear-btn" onclick="document.getElementById('job-search-input').value=''; document.querySelectorAll('input[name=\'workmode\']').forEach(e=>e.checked=false); document.getElementById('stipend-range-slider').value=0; appState.renderStudentOpportunities();">Clear all</button>
+                                </div>
+                                <div class="filter-section">
+                                    <h4>Monthly Stipend</h4>
+                                    <div class="range-slider-wrapper">
+                                        <input type="range" id="stipend-range-slider" min="0" max="6500" value="0" step="500" class="slider-input" oninput="appState.renderStudentOpportunities()">
+                                        <div class="range-slider-labels">
+                                            <span>$0</span>
+                                            <span id="stipend-range-val">$0+</span>
+                                            <span>$6,500+</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="filter-section">
+                                    <h4>Work Mode</h4>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-label">
+                                            <span><input type="checkbox" name="workmode" value="Remote" onchange="appState.renderStudentOpportunities()"> Remote</span>
+                                            <span class="checkbox-count">124</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <span><input type="checkbox" name="workmode" value="Hybrid" onchange="appState.renderStudentOpportunities()"> Hybrid</span>
+                                            <span class="checkbox-count">56</span>
+                                        </label>
+                                        <label class="checkbox-label">
+                                            <span><input type="checkbox" name="workmode" value="On-site" onchange="appState.renderStudentOpportunities()"> On-site</span>
+                                            <span class="checkbox-count">89</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="filter-section">
+                                    <h4>Duration</h4>
+                                    <div class="btn-group-toggle">
+                                        <button class="btn-toggle active">All Durations</button>
+                                        <button class="btn-toggle">3 Months</button>
+                                        <button class="btn-toggle">6 Months</button>
+                                        <button class="btn-toggle">Seasonal</button>
+                                    </div>
+                                </div>
+                                <div class="pro-banner-card">
+                                    <h4>PRO FEATURE</h4>
+                                    <p>Unlock direct-to-advisor placement routing systems.</p>
+                                </div>
+                            </aside>
+                            <main class="listings-panel" style="overflow-y: auto; padding-right: 8px;">
+                                <div class="header-search" style="width: 100%; border: 1px solid var(--border-color); background-color: #ffffff; border-radius: 12px; padding: 10px 16px;">
+                                    <i data-lucide="search"></i>
+                                    <input type="text" id="job-search-input" placeholder="Search internships by role, company, skills..." onkeyup="appState.renderStudentOpportunities()">
+                                </div>
+                                <div>
+                                    <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); margin-bottom: 12px;">Spotlight - Featured Opportunities</h3>
+                                    <div class="spotlight-carousel">
+                                        <div class="spotlight-card" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&q=80&w=600');" onclick="appState.showJobDetailsModal('job_stellar_ux')">
+                                            <span class="spotlight-tag-green" style="position: absolute; top: 16px; left: 16px;">Hot Opportunity</span>
+                                            <h4>UX Research Intern</h4>
+                                            <p>Stellar Digital Systems</p>
+                                            <div class="spotlight-meta-row">
+                                                <span class="spotlight-tag-dark">$6,000 / mo</span>
+                                                <span class="spotlight-tag-dark">Hybrid</span>
+                                            </div>
+                                        </div>
+                                        <div class="spotlight-card" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600');" onclick="appState.showJobDetailsModal('job_vertex_swe')">
+                                            <span class="spotlight-tag-green" style="position: absolute; top: 16px; left: 16px; background-color: var(--primary);">Remote</span>
+                                            <h4>Software Engineer</h4>
+                                            <p>Vertex Solutions</p>
+                                            <div class="spotlight-meta-row">
+                                                <span class="spotlight-tag-dark">$5,500 / mo</span>
+                                                <span class="spotlight-tag-dark">Remote</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="listings-header-row">
+                                    <h3 style="font-size: 1rem;">Recent Postings</h3>
+                                    <span style="font-size: 0.8rem; color: var(--slate);">Sort by: <strong>Relevance</strong></span>
+                                </div>
+                                <div class="jobs-listings-results" id="jobs-listings-results">
+                                    <!-- Dynamic content seeded from app.js -->
+                                </div>
+                            </main>
+                        </div>
+                    </div>
+
+                    <!-- Logbooks View -->
+                    <div class="primary-content-pane view-section view-logbooks">
+                        <div class="logs-history-layout">
+                            <div>
+                                <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Internship Journals & Work Logs</h2>
+                                <p style="color: var(--slate); font-size: 0.9rem; margin-bottom: 24px;">Log daily activities, hours, and challenges. Once approved by faculty/supervisors, credit hours are added to graduation status.</p>
+                                <div id="student-logs-list" class="student-logs-list">
+                                    <!-- Dynamic content seeded from app.js -->
+                                </div>
+                            </div>
+                            <div class="form-card">
+                                <h3>Create Daily Log Entry</h3>
+                                <form id="student-add-log-form">
+                                    <div class="form-group">
+                                        <label for="log-title-input">Activity / Milestone Title</label>
+                                        <input type="text" id="log-title-input" placeholder="e.g., Week 12 Clinical Intake Session" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="log-hours-input">Hours Spent</label>
+                                        <input type="number" id="log-hours-input" min="1" max="12" placeholder="e.g. 8" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="log-content-input">Journal Details & Notes</label>
+                                        <textarea id="log-content-input" placeholder="Describe tasks accomplished, methodologies used, roadblocks encountered, and learnings..." required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-full">Submit Log for Approval</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placements View -->
+                    <div class="primary-content-pane view-section view-placements">
+                        <div class="card-container">
+                            <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Active Internship Placement</h2>
+                            <p style="color: var(--slate); font-size: 0.9rem; margin-bottom: 20px;">Review your finalized academic enrollment metrics and company coordinates.</p>
+                            <hr style="border: 0; border-top: 1px solid var(--border-color); margin-bottom: 20px;" />
+                            <div class="logs-history-layout" style="grid-template-columns: 1.5fr 1fr;">
+                                <div style="display: flex; flex-direction: column; gap: 16px;">
+                                    <div class="detail-row">
+                                        <strong>Hospital / Firm</strong>
+                                        <span>St Jude Medical Research Center</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Role / Assignment</strong>
+                                        <span>Senior Clinical Analyst (Intern)</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Assigned Supervisor</strong>
+                                        <span>Dr. Albert Marcus (Clinical Principal)</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Faculty Advisor</strong>
+                                        <span>Dr. Sarah Jenkins</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <strong>Period</strong>
+                                        <span>Oct 2025 - Mar 2026</span>
+                                    </div>
+                                </div>
+                                <div class="pro-banner-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px;">
+                                    <i data-lucide="shield-check" style="width: 48px; height: 48px;"></i>
+                                    <h3>Academic Credits Secured</h3>
+                                    <p>Your placement is validated. Maintain active logbook entry reviews to secure full 6 credit units.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents View -->
+                    <div class="primary-content-pane view-section view-documents">
+                        <div class="card-container">
+                            <h2 style="font-size: 1.5rem; margin-bottom: 4px;">Required Placements Documentation</h2>
+                            <p style="color: var(--slate); font-size: 0.9rem; margin-bottom: 24px;">Upload and download compliance letters, insurance coverage sheets, and final evaluation PDFs.</p>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Document Name</th>
+                                            <th>Type</th>
+                                            <th>Status</th>
+                                            <th>Date Modified</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>placement_authorization_letter.pdf</strong></td>
+                                            <td>PDF File</td>
+                                            <td><span class="status-badge badge-active">Approved</span></td>
+                                            <td>Oct 1, 2025</td>
+                                            <td><button class="btn btn-outline btn-xs" onclick="alert('Downloading document...')"><i data-lucide="download" style="width:12px;height:12px;vertical-align:middle;"></i> Download</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>clinical_liability_waiver.pdf</strong></td>
+                                            <td>PDF File</td>
+                                            <td><span class="status-badge badge-active">Approved</span></td>
+                                            <td>Oct 3, 2025</td>
+                                            <td><button class="btn btn-outline btn-xs" onclick="alert('Downloading document...')"><i data-lucide="download" style="width:12px;height:12px;vertical-align:middle;"></i> Download</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>mid_term_self_evaluation.pdf</strong></td>
+                                            <td>PDF File</td>
+                                            <td><span class="status-badge badge-warning">Awaiting Review</span></td>
+                                            <td>Just now</td>
+                                            <td><button class="btn btn-outline btn-xs" onclick="alert('Downloading document...')"><i data-lucide="download" style="width:12px;height:12px;vertical-align:middle;"></i> Download</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="mock-file-upload" style="margin-top: 24px;">
+                                <i data-lucide="upload-cloud"></i>
+                                <h3>Upload New Document</h3>
+                                <p>Drag and drop files here, or click to browse. Max size 10MB.</p>
+                                <button class="btn btn-outline btn-sm" onclick="alert('File browser triggered in mockup')">Select File</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ====================================================
+             PORTAL: FACULTY ADVISOR (SARAH JENKINS)
+             ==================================================== -->
+        <div id="portal-faculty" class="portal-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div>
+                    <div class="sidebar-header">
+                        <div class="logo-box" style="background-color: var(--accent);">
+                            <i data-lucide="graduation-cap"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h2>Faculty Portal</h2>
+                            <span>Academic Year 2024-25</span>
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item active" data-view="dashboard">
+                            <i data-lucide="layout-dashboard"></i> Dashboard
+                        </li>
+                        <li class="sidebar-menu-item" data-view="placements">
+                            <i data-lucide="users"></i> Placements
+                        </li>
+                        <li class="sidebar-menu-item" data-view="analytics">
+                            <i data-lucide="bar-chart-2"></i> Analytics
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <button class="btn-sidebar-action" onclick="alert('Report generated and downloaded to device.')">
+                        Generate Report
+                    </button>
+                    <div class="sidebar-footer-links">
+                        <span class="sidebar-link"><i data-lucide="help-circle"></i> Help Center</span>
+                        <span class="sidebar-link text-danger" onclick="alert('Demo signout: Switch roles in top sandbox bar.')"><i data-lucide="log-out"></i> Sign Out</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Work Pane -->
+            <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                <!-- Header -->
+                <header class="app-header">
+                    <div class="header-search">
+                        <i data-lucide="search"></i>
+                        <input type="text" placeholder="Search students, placements...">
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" title="Notifications">
+                            <i data-lucide="bell"></i>
+                            <span class="badge-dot"></span>
+                        </button>
+                        <button class="icon-btn" title="Settings" onclick="alert('Settings modal placeholder')">
+                            <i data-lucide="sliders"></i>
+                        </button>
+                        <div class="profile-dropdown" onclick="alert('Profile detail view')">
+                            <img src="" alt="avatar" class="profile-avatar-img">
+                            <span class="profile-username"></span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="main-content-wrapper">
+                    <!-- Dashboard View -->
+                    <div class="primary-content-pane view-section active view-dashboard">
+                        <div class="welcome-block">
+                            <h1>Student Progress Overview</h1>
+                            <p>Real-time placement and milestone tracking for Class of 2024.</p>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <span class="stat-title">Total Placed</span>
+                                <span class="stat-value">84%</span>
+                                <span class="stat-trend trend-up"><i data-lucide="trending-up"></i> +12% vs last sem</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-title">Active Leads</span>
+                                <span class="stat-value">142</span>
+                                <span class="stat-trend trend-up"><i data-lucide="globe"></i> Across 48 partner firms</span>
+                            </div>
+                            <div class="stat-card">
+                                <span class="stat-title">Avg. Response Time</span>
+                                <span class="stat-value">1.8d</span>
+                                <span class="stat-trend trend-down"><i data-lucide="zap"></i> Student-to-Employer</span>
+                            </div>
+                        </div>
+
+                        <div class="filter-tabs-row">
+                            <button class="dept-btn active" data-dept="ALL" onclick="document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); appState.renderFacultyView();">ALL</button>
+                            <button class="dept-btn" data-dept="ENG" onclick="document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); appState.renderFacultyView();">ENG</button>
+                            <button class="dept-btn" data-dept="BUS" onclick="document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); appState.renderFacultyView();">BUS</button>
+                            <button class="dept-btn" data-dept="MED" onclick="document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); appState.renderFacultyView();">MED</button>
+                            <button class="dept-btn" data-dept="LAW" onclick="document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); appState.renderFacultyView();">LAW</button>
+                            <button class="dept-btn" data-dept="SCI" onclick="document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active')); this.classList.add('active'); appState.renderFacultyView();">SCI</button>
+                        </div>
+
+                        <div class="card-container" style="margin-bottom: 0;">
+                            <div class="card-header-row">
+                                <h3>Recent Student Activity</h3>
+                                <span class="card-action-link" onclick="appState.setView('placements')" style="cursor:pointer;">View All</span>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Company</th>
+                                            <th>Status</th>
+                                            <th>Progress</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="faculty-student-activity">
+                                        <!-- Dynamic content seeded from app.js -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placements List View -->
+                    <div class="primary-content-pane view-section view-placements">
+                        <div class="welcome-block">
+                            <h1>Placements Registry</h1>
+                            <p>Overview of all university departments active internship placements and academic enrollments.</p>
+                        </div>
+                        <div class="placements-list" id="faculty-placements-list">
+                            <!-- Dynamic content seeded from app.js -->
+                        </div>
+                    </div>
+
+                    <!-- Analytics View -->
+                    <div class="primary-content-pane view-section view-analytics">
+                        <div class="welcome-block">
+                            <h1>Department Placement Metrics</h1>
+                            <p>Visual reports comparing student participation, hiring trends, and stipend medians.</p>
+                        </div>
+                        <div class="card-container">
+                            <div class="card-header-row">
+                                <h3>Placements by Department</h3>
+                            </div>
+                            <div class="chart-container-wrapper">
+                                <canvas id="faculty-analytics-canvas"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Aside Panel (Pending logs & Milestones) -->
+                    <aside class="side-aside-pane">
+                        <div>
+                            <div class="aside-section-title">
+                                Pending Logs
+                                <span class="aside-title-badge">URGENT</span>
+                            </div>
+                            <div id="faculty-pending-logs">
+                                <!-- Dynamic content seeded from app.js -->
+                            </div>
+                        </div>
+                        <div>
+                            <div class="aside-section-title">
+                                Upcoming Milestones
+                            </div>
+                            <div class="milestones-list">
+                                <div class="milestone-item">
+                                    <div class="milestone-date-block">
+                                        <span class="milestone-day">14</span>
+                                        <span class="milestone-month">OCT</span>
+                                    </div>
+                                    <div class="milestone-details">
+                                        <h4>Final Site Visit: Group A</h4>
+                                        <p>All engineering placements</p>
+                                    </div>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-date-block">
+                                        <span class="milestone-day">18</span>
+                                        <span class="milestone-month">OCT</span>
+                                    </div>
+                                    <div class="milestone-details">
+                                        <h4>Industry Networking Mixer</h4>
+                                        <p>Grand Hall - 6:00 PM</p>
+                                    </div>
+                                </div>
+                                <div class="milestone-item">
+                                    <div class="milestone-date-block">
+                                        <span class="milestone-day">25</span>
+                                        <span class="milestone-month">OCT</span>
+                                    </div>
+                                    <div class="milestone-details">
+                                        <h4>Spring Applications Open</h4>
+                                        <p>Batch 2025/2026</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="floating-action-circle" onclick="alert('Add custom academic milestone form trigger')">
+                            <i data-lucide="plus"></i>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ====================================================
+             PORTAL: EMPLOYER (NOVA DYNAMICS / REC-BOARD)
+             ==================================================== -->
+        <div id="portal-employer" class="portal-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div>
+                    <div class="sidebar-header">
+                        <div class="logo-box" style="background-color: var(--primary);">
+                            <i data-lucide="briefcase"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h2>Employer Hub</h2>
+                            <span>Partner Portal</span>
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item active" data-view="dashboard">
+                            <i data-lucide="users"></i> Candidates Review
+                        </li>
+                        <li class="sidebar-menu-item" data-view="post">
+                            <i data-lucide="file-plus"></i> Post Opportunity
+                        </li>
+                        <li class="sidebar-menu-item" data-view="logs">
+                            <i data-lucide="calendar"></i> Verify Intern Logs
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <button class="btn-sidebar-action" onclick="appState.setView('post')">
+                        <i data-lucide="plus-circle" style="vertical-align: middle; margin-right: 4px;"></i> Post Job
+                    </button>
+                    <div class="sidebar-footer-links">
+                        <span class="sidebar-link"><i data-lucide="help-circle"></i> Support Desk</span>
+                        <span class="sidebar-link text-danger" onclick="alert('Demo signout: Switch roles in top sandbox bar.')"><i data-lucide="log-out"></i> Sign Out</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Work Pane -->
+            <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                <!-- Header -->
+                <header class="app-header">
+                    <div style="font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                        <span class="profile-username">Nova Dynamics</span>
+                        <span style="font-size: 0.75rem; background-color: var(--primary-light); color: var(--primary); padding: 2px 8px; border-radius: 20px;">Active Recruiter</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary btn-sm" onclick="appState.setView('post')"><i data-lucide="plus"></i> Post Opportunity</button>
+                        <button class="icon-btn" title="Notifications">
+                            <i data-lucide="bell"></i>
+                            <span class="badge-dot"></span>
+                        </button>
+                        <div class="profile-dropdown" onclick="alert('Employer details view')">
+                            <img src="" alt="avatar" class="profile-avatar-img">
+                            <span class="profile-username"></span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="main-content-wrapper">
+                    <!-- Candidates View -->
+                    <div class="primary-content-pane view-section active view-dashboard">
+                        <div class="welcome-block">
+                            <h1>Applicant Candidates Review</h1>
+                            <p>Screen student applications submitted to your posted listings. Schedule diagnostic interviews and request credentials validation.</p>
+                        </div>
+                        <div class="dashboard-layout-row">
+                            <div>
+                                <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--slate); margin-bottom: 12px;">Active Submissions</h3>
+                                <div class="applicants-grid" id="employer-applicants-list">
+                                    <!-- Dynamic content seeded from app.js -->
+                                </div>
+                            </div>
+                            <div>
+                                <div class="card-container" style="padding: 20px;">
+                                    <h3 style="margin-bottom: 12px; font-size: 1rem;">Your Active Listings</h3>
+                                    <div id="employer-posted-jobs" class="employer-posted-jobs" style="display: flex; flex-direction: column; gap: 10px;">
+                                        <!-- Dynamic list of employer's jobs -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Internship Opportunity -->
+                    <div class="primary-content-pane view-section view-post">
+                        <div class="welcome-block">
+                            <h1>Publish Internship Opportunity</h1>
+                            <p>Draft detailed descriptions and stipend guidelines. Posted listings update the university's database directory instantly.</p>
+                        </div>
+                        <div class="card-container" style="max-width: 780px;">
+                            <form id="employer-post-job-form">
+                                <div class="form-group">
+                                    <label for="job-title-post">Internship Placement Title</label>
+                                    <input type="text" id="job-title-post" placeholder="e.g., Software Engineering Intern (React/Node)" required>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="job-type-post">Location Type</label>
+                                        <select id="job-type-post">
+                                            <option value="Remote">Remote</option>
+                                            <option value="Hybrid" selected>Hybrid</option>
+                                            <option value="On-site">On-site</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="job-duration-post">Duration</label>
+                                        <input type="text" id="job-duration-post" placeholder="e.g. 6 Months" required>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="job-stipend-post">Stipend (Monthly USD)</label>
+                                        <input type="number" id="job-stipend-post" placeholder="e.g. 4500" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="job-location-post">Location Details</label>
+                                        <input type="text" id="job-location-post" placeholder="e.g. San Francisco, CA" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="job-desc-post">Job Description</label>
+                                    <textarea id="job-desc-post" placeholder="Provide overview of duties, expected tasks, day-to-day operations..." required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="job-reqs-post">Role Requirements</label>
+                                    <textarea id="job-reqs-post" placeholder="e.g. basic proficiency in Python, Figma, or Biochemistry assay synthesis..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Post Internship Position</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Verify Intern Logs View -->
+                    <div class="primary-content-pane view-section view-logs">
+                        <div class="welcome-block">
+                            <h1>Verify Placement Worklogs</h1>
+                            <p>Verify clinical or industry operational hours logged by active interns placed at your firm.</p>
+                        </div>
+                        <div class="intern-logs-scroller" id="employer-interns-logs">
+                            <!-- Dynamic content seeded from app.js -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ====================================================
+             PORTAL: SYSTEM ADMIN
+             ==================================================== -->
+        <div id="portal-admin" class="portal-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div>
+                    <div class="sidebar-header">
+                        <div class="logo-box" style="background-color: var(--dark);">
+                            <i data-lucide="settings"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h2>Admin Panel</h2>
+                            <span>System Control</span>
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="sidebar-menu-item active" data-view="dashboard">
+                            <i data-lucide="users"></i> User Accounts
+                        </li>
+                        <li class="sidebar-menu-item" data-view="listings">
+                            <i data-lucide="briefcase"></i> Listings Manager
+                        </li>
+                        <li class="sidebar-menu-item" data-view="reports">
+                            <i data-lucide="download-cloud"></i> Export Reports
+                        </li>
+                    </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <div class="sidebar-footer-links">
+                        <span class="sidebar-link"><i data-lucide="help-circle"></i> Admin Support</span>
+                        <span class="sidebar-link text-danger" onclick="alert('Demo signout: Switch roles in top sandbox bar.')"><i data-lucide="log-out"></i> Sign Out</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Work Pane -->
+            <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+                <!-- Header -->
+                <header class="app-header">
+                    <div style="font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">
+                        <span>System Control Desk</span>
+                    </div>
+                    <div class="profile-dropdown" onclick="alert('Admin detail settings')">
+                        <img src="" alt="avatar" class="profile-avatar-img">
+                        <span class="profile-username"></span>
+                    </div>
+                </header>
+
+                <div class="main-content-wrapper">
+                    <!-- User Directory View -->
+                    <div class="primary-content-pane view-section active view-dashboard">
+                        <div class="welcome-block">
+                            <h1>User Account Directory</h1>
+                            <p>Review authorized student, advisor, and recruiter profile entries registered in system directories.</p>
+                        </div>
+                        <div class="dashboard-layout-row">
+                            <div class="card-container">
+                                <h3>Active Accounts</h3>
+                                <div class="table-wrapper">
+                                    <table class="data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>User Profile</th>
+                                                <th>System Role</th>
+                                                <th>Affiliation</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="admin-users-list">
+                                            <!-- Dynamic list -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="form-card">
+                                <h3>Register New User</h3>
+                                <form id="admin-add-user-form">
+                                    <div class="form-group">
+                                        <label for="admin-user-name">Full Name</label>
+                                        <input type="text" id="admin-user-name" placeholder="e.g. Johnathan Miller" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="admin-user-email">Email Address</label>
+                                        <input type="email" id="admin-user-email" placeholder="e.g. miller@univ.edu" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="admin-user-role">System Role Permission</label>
+                                        <select id="admin-user-role">
+                                            <option value="student">Student</option>
+                                            <option value="faculty">Faculty Advisor</option>
+                                            <option value="employer">Employer Recruiter</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="admin-user-dept">Department / Affiliation</label>
+                                        <input type="text" id="admin-user-dept" placeholder="e.g. School of Computing" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-full">Create User Account</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Listings Manager View -->
+                    <div class="primary-content-pane view-section view-listings">
+                        <div class="welcome-block">
+                            <h1>Listing Auditing Control</h1>
+                            <p>Moderate active recruitment and placement positions posted by employer representatives.</p>
+                        </div>
+                        <div class="card-container" style="max-width: 800px;">
+                            <h3>Current Active Positions</h3>
+                            <div id="admin-jobs-list" style="display: flex; flex-direction: column;">
+                                <!-- Dynamic list -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Export Reports View -->
+                    <div class="primary-content-pane view-section view-reports">
+                        <div class="welcome-block">
+                            <h1>System Placement Reports</h1>
+                            <p>Compile placements, student performance log rates, and employer evaluations into Excel spreadsheets or PDF metrics charts.</p>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                            <div class="card-container" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
+                                <div>
+                                    <h3 style="margin-bottom: 8px;">Placements Log Statistics</h3>
+                                    <p style="font-size: 0.8rem; color: var(--slate);">Compile all current placement listings, credit statuses, and hourly completion balances.</p>
+                                </div>
+                                <button class="btn btn-primary w-full" onclick="alert('Exporting placements_registry_report_2026.csv...')"><i data-lucide="download"></i> Download CSV Spreadsheet</button>
+                            </div>
+                            <div class="card-container" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
+                                <div>
+                                    <h3 style="margin-bottom: 8px;">Supervisor Evaluations</h3>
+                                    <p style="font-size: 0.8rem; color: var(--slate);">Compile all supervisor remarks, student feedback profiles, and core competency grade indexes.</p>
+                                </div>
+                                <button class="btn btn-primary w-full" onclick="alert('Exporting recruiter_evaluation_report_2026.csv...')"><i data-lucide="download"></i> Download CSV Spreadsheet</button>
+                            </div>
+                            <div class="card-container" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 180px;">
+                                <div>
+                                    <h3 style="margin-bottom: 8px;">Academic Audit Archive</h3>
+                                    <p style="font-size: 0.8rem; color: var(--slate);">Generate printable archival summary document including advisor notes, student names, and dates.</p>
+                                </div>
+                                <button class="btn btn-outline w-full" onclick="alert('Generating placement_audit_report_2026.pdf...')"><i data-lucide="file-text"></i> Export PDF Document</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ====================================================
+         OVERLAYS & INTERACTIVE MODALS
+         ==================================================== -->
+    
+    <!-- Modal: Job Details & Application Form -->
+    <div id="job-details-modal" class="modal-overlay">
+        <div class="modal-content-box">
+            <div class="modal-header">
+                <h3>Internship Posting Details</h3>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="app-detail-modal-content">
+                    <div class="detail-header">
+                        <h2 id="modal-job-title" style="font-size: 1.4rem;">UX Research Intern</h2>
+                        <p id="modal-job-company" style="font-size: 1rem; color: var(--primary); font-weight: 600;">Stellar Digital Systems</p>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 8px;">
+                        <div class="detail-row" style="border:none; padding:0;">
+                            <strong>Stipend:</strong>
+                            <span id="modal-job-stipend">$6,000 / mo</span>
+                        </div>
+                        <div class="detail-row" style="border:none; padding:0;">
+                            <strong>Duration:</strong>
+                            <span id="modal-job-duration">6 Months</span>
+                        </div>
+                        <div class="detail-row" style="border:none; padding:0;">
+                            <strong>Work Mode:</strong>
+                            <span id="modal-job-type">Hybrid</span>
+                        </div>
+                        <div class="detail-row" style="border:none; padding:0;">
+                            <strong>Location:</strong>
+                            <span id="modal-job-location">San Francisco, CA</span>
+                        </div>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid var(--border-color);" />
+                    <div class="detail-section">
+                        <strong>Overview & Description</strong>
+                        <p id="modal-job-description" style="font-size: 0.85rem; color: var(--slate); line-height: 1.5;"></p>
+                    </div>
+                    <div class="detail-section">
+                        <strong>Requirements & Qualifications</strong>
+                        <p id="modal-job-requirements" style="font-size: 0.85rem; color: var(--slate); line-height: 1.5;"></p>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid var(--border-color);" />
+                    <div id="modal-job-apply-form">
+                        <!-- Filled by app.js based on student application status -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: General Information & Custom Forms Review (Details, remarks, feedback) -->
+    <div id="general-info-modal" class="modal-overlay">
+        <div class="modal-content-box">
+            <div class="modal-header">
+                <h3 id="general-modal-title">Details View</h3>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body" id="general-modal-body">
+                <!-- Dynamically populated contents -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Lucide Vector Icons Library CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN for Analytics Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Application Logic Engine -->
+    <script src="app.js"></script>
+
+    <!-- Additional dynamic bindings inside sandbox -->
+    <script>
+        // Form submits (Local interceptors to delegate to state mutators)
+        document.getElementById("student-add-log-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const title = document.getElementById("log-title-input").value;
+            const hours = parseFloat(document.getElementById("log-hours-input").value);
+            const content = document.getElementById("log-content-input").value;
+            
+            appState.addLog({ title, hours, content });
+            
+            // Clear fields
+            document.getElementById("log-title-input").value = "";
+            document.getElementById("log-hours-input").value = "";
+            document.getElementById("log-content-input").value = "";
+            
+            alert("Log entry submitted! It has been added to the database and will appear under pending logs for your Faculty Advisor to review.");
+        });
+
+        document.getElementById("employer-post-job-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const title = document.getElementById("job-title-post").value;
+            const type = document.getElementById("job-type-post").value;
+            const duration = document.getElementById("job-duration-post").value;
+            const stipend = document.getElementById("job-stipend-post").value;
+            const location = document.getElementById("job-location-post").value;
+            const description = document.getElementById("job-desc-post").value;
+            const requirements = document.getElementById("job-reqs-post").value;
+
+            appState.addJob({ title, type, duration, stipend, location, description, requirements });
+
+            // Reset fields
+            document.getElementById("job-title-post").value = "";
+            document.getElementById("job-duration-post").value = "";
+            document.getElementById("job-stipend-post").value = "";
+            document.getElementById("job-location-post").value = "";
+            document.getElementById("job-desc-post").value = "";
+            document.getElementById("job-reqs-post").value = "";
+
+            alert("Internship vacancy published successfully! It has been posted to the central student directory.");
+            appState.setView("dashboard");
+        });
+
+        document.getElementById("admin-add-user-form").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("admin-user-name").value;
+            const email = document.getElementById("admin-user-email").value;
+            const role = document.getElementById("admin-user-role").value;
+            const dept = document.getElementById("admin-user-dept").value;
+
+            const mockAvatar = "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=120";
+
+            appState.addUser({
+                id: `usr_${Date.now()}`,
+                name,
+                email,
+                role,
+                major: role === 'student' ? dept : undefined,
+                department: role === 'faculty' ? dept : undefined,
+                industry: role === 'employer' ? dept : undefined,
+                photo: mockAvatar
+            });
+
+            // Reset
+            document.getElementById("admin-user-name").value = "";
+            document.getElementById("admin-user-email").value = "";
+            document.getElementById("admin-user-dept").value = "";
+
+            alert(`Successfully registered ${name} as a ${role} user in the directory.`);
+        });
+
+        // Sync role toolbar selector buttons active state
+        document.querySelectorAll(".role-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                document.querySelectorAll(".role-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>
